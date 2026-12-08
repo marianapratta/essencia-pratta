@@ -211,7 +211,7 @@ body{padding:8px 6px 30px}
   <div class="pic vid"><video src="encanto.mp4" autoplay muted loop playsinline preload="auto" style="object-position:center 55%" aria-label="Presilhas com charms"></video></div>
   <div class="opts">
     <div class="opt"><b>Presilha Encanto</b><small>com argolinha para os charms</small><span class="price">R$29</span></div>
-    <div class="opt"><b>Charms</b><small>até 3 por presilha</small><span class="price">+R$5 ou R$10</span></div>
+    <div class="opt"><b>Charms</b><small>quantos quiser • ou avulsos</small><span class="price">+R$5 ou R$10</span></div>
   </div>
   <p class="note">Produção em 1 a 2 dias úteis</p>
   <a class="go" href="#monte" data-pick="encanto">Quero a Encanto</a>
@@ -234,7 +234,7 @@ body{padding:8px 6px 30px}
 </style>
 <section class="page">
   <div class="script">charms</div>
-  <p class="txt wide">Escolha até 3 charms para a sua Encanto.<br>Os pingentes são removíveis, permitindo que você<br>troque e crie novas combinações sempre que quiser.</p>
+  <p class="txt wide">Os pingentes são removíveis, permitindo que você<br>troque e crie novas combinações sempre que quiser.</p>
   <div class="fsel csel" role="tablist">
     <button class="fb on" data-l="b" role="tab" aria-selected="true">Básico<b>R$5</b></button>
     <button class="fb" data-l="e" role="tab" aria-selected="false">Especial<b>R$10</b></button>
@@ -337,6 +337,7 @@ body{padding:8px 6px 30px}
         <button class="ch" data-c="assinatura"><b>Assinatura</b>R$45</button>
         <button class="ch" data-c="encanto"><b>Encanto</b>a partir de R$29</button>
         <button class="ch" data-c="lisa"><b>Lisa</b>R$25</button>
+        <button class="ch" data-c="charms" style="grid-column:1/-1"><b>Só charms</b>avulsos, a partir de R$5</button>
       </div>
     </div>
     <div id="mCor" hidden><h4>cor da presilha <small id="mCorNome"></small></h4><div class="bsws" id="mSw"></div></div>
@@ -377,7 +378,7 @@ body{padding:8px 6px 30px}
   const $=id=>document.getElementById(id);
   const PS=[["marfim","#F2EBE0"],["creme rosé","#EADBD0"],["nude","#DEC8B5"],["rosa bebê","#F3DAD6"],["rosa coral","#EB9BA7"],["vinho","#4A1A22"],["grafite","#4A4045"],["azul-marinho","#2F3248"],["preto","#121212"]];
   const AS=[["creme baunilha","#EFE3C4"],["bege cáqui","#CDBFA3"],["rosé acinzentado","#C7A7A9"],["verde-oliva","#556048"],["marrom chocolate","#4A2620"],["marrom café","#2E1F1C"]];
-  const COL={essencia:{n:"Essência",cores:PS},assinatura:{n:"Assinatura",cores:AS},encanto:{n:"Encanto",cores:PS},lisa:{n:"Lisa",cores:PS.concat(AS)}};
+  const COL={essencia:{n:"Essência",cores:PS},assinatura:{n:"Assinatura",cores:AS},encanto:{n:"Encanto",cores:PS},charms:{n:"Charms avulsos",cores:[]},lisa:{n:"Lisa",cores:PS.concat(AS)}};
   const FONTS=["Clássica","Elegante","Delicada"],FF=["Parisienne","Imperial Script","Sacramento"];
   const CH=[...document.querySelectorAll('.charms .charm')].map(c=>({n:c.querySelector('b').textContent.trim(),img:c.querySelector('img').src,p:c.dataset.l==='e'?10:5}));
   
@@ -396,6 +397,7 @@ body{padding:8px 6px 30px}
     if(st.c==='essencia')return st.tipo==='nome'?45:35;
     if(st.c==='assinatura')return 45;
     if(st.c==='encanto')return 29+st.charms.reduce((a,n)=>a+CH.find(c=>c.n===n).p,0);
+    if(st.c==='charms')return st.charms.reduce((a,n)=>a+CH.find(c=>c.n===n).p,0);
     return 25;
   }
   function pickCol(c){
@@ -403,7 +405,7 @@ body{padding:8px 6px 30px}
     document.querySelectorAll('#mCol .ch').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
     $('mSw').innerHTML=COL[c].cores.map(([n,h])=>`<button class="bsw" data-n="${n}" aria-label="${n}"><span class="s"><i style="--c:${h}"></i><span>${n}</span></span></button>`).join('');
     $('mCorNome').textContent=COL[c].cores.length+' cores';
-    $('mCor').hidden=false;$('mSub').hidden=false;$('mErr').textContent='';
+    $('mCor').hidden=(c==='charms');$('mSub').hidden=false;$('mErr').textContent='';
     renderPers();upd();
   }
   function renderPers(){
@@ -416,20 +418,21 @@ body{padding:8px 6px 30px}
       h=`<h4>personalize</h4><input class="inp" id="mTxt" maxlength="10" placeholder="Digite o nome (até 10 letras)" value="${esc(st.txt)}">`+
         `<div class="fcards">`+FONTS.map((f,i)=>`<button class="fcard${st.fonte===i?' on':''}" data-v="${i}"><small>${f}</small><span style="font-family:'${FF[i]}'">${esc(st.txt)||'Seu nome'}</span></button>`).join('')+`</div>`+
         `<p class="hint">Toque na fonte que você mais gostou. A gravação segue exatamente essa letra, e o dourado é preenchido à mão.</p>`;
-    }else if(c==='encanto'){
-      h=`<h4>charms <small id="mChN">${st.charms.length} de 3</small></h4><div class="bchs">`+
-        CH.map(x=>{const on=st.charms.includes(x.n);return `<button class="bch${on?' on':''}" data-n="${x.n}"${!on&&st.charms.length>=3?' disabled':''}><img src="${x.img}" alt=""><b>${x.n}</b><small>+${brl(x.p)}</small></button>`}).join('')+
-        `</div><p class="hint">Escolha até 3. Também dá para levar sem charm.</p>`;
+    }else if(c==='encanto'||c==='charms'){
+      h=`<h4>charms <small id="mChN">${st.charms.length?st.charms.length+(st.charms.length>1?' escolhidos':' escolhido'):''}</small></h4><div class="bchs">`+
+        CH.map(x=>{const on=st.charms.includes(x.n);return `<button class="bch${on?' on':''}" data-n="${x.n}"><img src="${x.img}" alt=""><b>${x.n}</b><small>+${brl(x.p)}</small></button>`}).join('')+
+        `</div><p class="hint">${c==='charms'?'Toque nos charms que quiser levar.':'Escolha seus favoritos.'}</p>`;
     }else{h=`<p class="hint" style="text-align:center">Sem personalização: é só escolher a cor.</p>`}
     p.innerHTML=h;p.hidden=false;
     p.querySelectorAll('#mTipo .ch').forEach(b=>b.onclick=()=>{st.tipo=b.dataset.v;if(st.tipo==='inicial')st.txt=st.txt.slice(0,1);renderPers();upd()});
     p.querySelectorAll('#mLetra .ch').forEach(b=>b.onclick=()=>{st.letra=b.dataset.v;renderPers();upd()});
     p.querySelectorAll('.fcard').forEach(b=>b.onclick=()=>{st.fonte=+b.dataset.v;p.querySelectorAll('.fcard').forEach(x=>x.classList.toggle('on',x===b))});
-    p.querySelectorAll('.bch').forEach(b=>b.onclick=()=>{const n=b.dataset.n,i=st.charms.indexOf(n);if(i>-1)st.charms.splice(i,1);else if(st.charms.length<3)st.charms.push(n);renderPers();upd()});
+    p.querySelectorAll('.bch').forEach(b=>b.onclick=()=>{const n=b.dataset.n,i=st.charms.indexOf(n);if(i>-1)st.charms.splice(i,1);else st.charms.push(n);renderPers();upd()});
     const t=$('mTxt');if(t)t.oninput=()=>{if(st.c==='essencia')t.value=t.value.toUpperCase();st.txt=t.value;$('mErr').textContent='';p.querySelectorAll('.fcard span').forEach(x=>x.textContent=t.value.trim()||'Seu nome')};
   }
   function upd(){$('mVal').textContent=brl(price())}
   function desc(it){
+    if(it.c==='charms')return [it.charms.join(', ')];
     const l=['Cor: '+it.cor];
     if(it.c==='essencia')l.push((it.tipo==='nome'?'Nome':'Inicial')+' em letrinha '+it.letra+': '+it.txt);
     if(it.c==='assinatura')l.push('Nome: '+it.txt+' • fonte '+FONTS[it.fonte]+' ('+FF[it.fonte]+')');
@@ -448,7 +451,7 @@ body{padding:8px 6px 30px}
   function msg(){
     const nome=$('mNome').value.trim();
     let m=`Oi, Mari! ${nome?'Aqui é '+nome+'. ':''}Quero fazer este pedido:\n`;
-    cart.forEach((it,i)=>{m+=`\n${i+1}. Presilha ${title(it)} • ${brl(it.v)}\n`+desc(it).map(x=>'   '+x).join('\n')+'\n'});
+    cart.forEach((it,i)=>{m+=`\n${i+1}. ${it.c==='charms'?'':'Presilha '}${title(it)} • ${brl(it.v)}\n`+desc(it).map(x=>'   '+x).join('\n')+'\n'});
     if(ent){m+=`\nSubtotal: ${brl(sub())}`;m+=`\nEntrega: ${ENT[ent][0]} (${freteTxt()})`}
     m+=`\nTotal: ${totTxt()}`;
     if(pag)m+='\nPagamento: '+pag;
@@ -460,7 +463,8 @@ body{padding:8px 6px 30px}
   $('mSw').addEventListener('click',e=>{const b=e.target.closest('.bsw');if(!b)return;st.cor=b.dataset.n;$('mSw').querySelectorAll('.bsw').forEach(x=>x.classList.toggle('on',x===b));$('mCorNome').textContent=st.cor;$('mErr').textContent=''});
   $('mAdd').onclick=()=>{
     const e=$('mErr');
-    if(!st.cor){e.textContent='Escolha a cor da presilha.';return}
+    if(st.c==='charms'&&!st.charms.length){e.textContent='Escolha pelo menos um charm.';return}
+    if(st.c!=='charms'&&!st.cor){e.textContent='Escolha a cor da presilha.';return}
     if((st.c==='essencia'||st.c==='assinatura')&&!st.txt.trim()){e.textContent=st.c==='essencia'&&st.tipo==='inicial'?'Digite a inicial.':'Digite o nome.';return}
     cart.push({c:st.c,cor:st.cor,tipo:st.tipo,letra:st.letra,txt:st.txt.trim(),fonte:st.fonte,charms:[...st.charms],v:price()});
     renderCart();pickCol(st.c);
