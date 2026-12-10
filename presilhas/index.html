@@ -452,7 +452,7 @@ html,body{overflow-x:hidden;max-width:100%}
   <div class="pic vid tall"><video src="encanto.mp4" autoplay muted loop playsinline preload="auto" aria-label="Presilhas com charms"></video></div>
   <div class="opts">
     <div class="opt"><b>Convencional</b><small>10 cm • 12 cores</small><span class="price">R$29</span></div>
-    <div class="opt"><b>Mini</b><small>4,5 cm • 2 cores</small><span class="price">R$15</span></div>
+    <div class="opt"><b>Mini</b><small>4,5 cm • 2 cores</small><span class="price">R$19</span></div>
     <div class="opt" style="grid-column:1/-1"><b>Charms</b><small>quantos quiser • ou avulsos</small><span class="price">+R$5 a R$15</span></div>
   </div>
   <p class="note">Produção em 1 a 2 dias úteis</p>
@@ -704,7 +704,7 @@ Total: R$80<small>10:42 ✓✓</small></div>
     if(!st.c)return 0;
     if(st.c==='essencia')return st.tam==='mini'?20:35;
     if(st.c==='assinatura')return 49;
-    if(st.c==='encanto')return (st.tam==='mini'?15:29)+st.charms.reduce((a,n)=>a+CH.find(c=>c.n===n).p,0);
+    if(st.c==='encanto')return (st.tam==='mini'?19:29)+st.charms.reduce((a,n)=>a+CH.find(c=>c.n===n).p,0);
     if(st.c==='charms')return st.charms.reduce((a,n)=>a+CH.find(c=>c.n===n).p,0);
     return st.tam==='mini'?15:25;
   }
